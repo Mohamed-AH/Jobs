@@ -89,6 +89,13 @@ The site runs as a Cloudflare Worker with static assets. In the dashboard this l
 
 **Database changes later.** New files in `migrations/` are applied with `npm run db:migrate:remote`.
 
+### Using the D1 console in the dashboard
+
+The D1 console joins what you paste into one line, so any `--` comment hides the
+rest of the SQL and you get "incomplete input". Paste `seed/schema-for-console.sql`
+to create the tables; it has no comments and is safe to run twice. Before you
+paste `seed/watchlist.sql`, delete its first line, which is a comment.
+
 ## Settings
 
 | Setting | Where | What it does |
