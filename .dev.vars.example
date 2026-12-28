@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local development with `npm run dev`.
+SETUP_TOKEN=change-me-to-a-long-random-text
+# ANTHROPIC_API_KEY=

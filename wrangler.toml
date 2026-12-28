@@ -1,0 +1,39 @@
+# Dawam on Cloudflare's free plan: one Worker serves the pages and the admin,
+# D1 holds the data, R2 holds CVs, and a cron trigger runs the daily jobs.
+name = "dawam"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static files (styles, the small script, the icon) are served from /public.
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dawam"
+# Paste the id that `npx wrangler d1 create dawam` prints:
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# CV uploads. Remove this block if you don't want CV uploads yet;
+# the apply form then works without the CV field.
+[[r2_buckets]]
+binding = "CVS"
+bucket_name = "dawam-cvs"
+
+# Expire jobs after 30 days, clean up old applications and read the company
+# watch list. Times are UTC: 03:00 and 15:00 are 6 am and 6 pm in Jeddah.
+[triggers]
+crons = ["0 3 * * *", "0 15 * * *"]
+
+[vars]
+# Optional: change the AI model the reader uses (needs ANTHROPIC_API_KEY).
+# ANTHROPIC_MODEL = "claude-opus-5-6"
+
+# Secrets: set them with `npx wrangler secret put NAME` or in the dashboard.
+#   SETUP_TOKEN         any long random text; used once to create the first admin
+#   ANTHROPIC_API_KEY   optional; turns on the AI reader
+#   TURNSTILE_SITE_KEY  optional; spam protection on the apply and post forms
+#   TURNSTILE_SECRET    optional; pairs with the site key
+#   SESSION_SALT        optional; any random text, used to hash reporters' IPs
