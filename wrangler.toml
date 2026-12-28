@@ -13,7 +13,7 @@ directory = "./public"
 binding = "DB"
 database_name = "dawam"
 # Paste the id that `npx wrangler d1 create dawam` prints:
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "ddd05db9-8f03-4d05-a6cf-a85de365a71c"
 migrations_dir = "migrations"
 
 # CV uploads. Remove this block if you don't want CV uploads yet;
