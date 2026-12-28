@@ -46,12 +46,23 @@ export async function handle(request, env, ctx = {}) {
   }
 }
 
-export async function scheduled(env, { fetcher = fetch } = {}) {
+/** Expire jobs and clean up. Runs from the cron trigger, and from the admin
+ *  dashboard when no cron has run for 12 hours (free accounts have only 5
+ *  cron triggers in all). */
+export async function dailyTasks(env) {
   const store = new Store(env.DB);
+  await store.setSetting('last_daily_run', nowIso());
   const expired = await store.expireDue();
   await store.purgeSessions();
   const old = await store.deleteOldApplications(180);
   if (env.CVS) for (const a of old) if (a.cv_key) await env.CVS.delete(a.cv_key);
+  return { expired, deletedApplications: old.length };
+}
+
+export async function scheduled(env, { fetcher = fetch } = {}) {
+  const store = new Store(env.DB);
+  const { expired, deletedApplications } = await dailyTasks(env);
+  const old = { length: deletedApplications };
   const rules = await store.getSetting('rules', DEFAULT_RULES);
   const results = [];
   for (const company of await store.companiesDue(12, 5)) {
@@ -378,6 +389,11 @@ async function adminRoute(c, path, method) {
 
   try {
     if (path === '/admin') {
+      const last = await store.getSetting('last_daily_run', null);
+      if (!last || Date.now() - new Date(last).getTime() > 12 * 3600000) {
+        const work = dailyTasks(c.env).catch((err) => console.error('daily tasks', err));
+        if (c.ctx && typeof c.ctx.waitUntil === 'function') c.ctx.waitUntil(work); else await work;
+      }
       const recent = await store.recentEvents(20);
       return page(adm.dashboardPage({ ...common(), recent, aiOn: !!c.env.ANTHROPIC_API_KEY }));
     }

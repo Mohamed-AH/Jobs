@@ -23,9 +23,12 @@ binding = "CVS"
 bucket_name = "dawam-cvs"
 
 # Expire jobs after 30 days, clean up old applications and read the company
-# watch list. Times are UTC: 03:00 and 15:00 are 6 am and 6 pm in Jeddah.
+# watch list, once a day at 03:00 UTC (6 am in Jeddah). A free Cloudflare
+# account allows 5 cron triggers in all. If yours has none left, delete these
+# two lines: the admin dashboard then runs the expiry and clean-up itself, and
+# "Check the watch list now" on the Companies page reads the companies.
 [triggers]
-crons = ["0 3 * * *", "0 15 * * *"]
+crons = ["0 3 * * *"]
 
 [vars]
 # Optional: change the AI model the reader uses (needs ANTHROPIC_API_KEY).

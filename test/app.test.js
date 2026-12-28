@@ -279,3 +279,13 @@ test('employers can send a job; it waits in review', async () => {
   const { jobs } = await new Store(env.DB).listAdmin({ status: 'review' });
   assert.ok(jobs.some((j) => j.title_en === 'Coordinator' && j.source === 'employer'));
 });
+
+test('the admin dashboard runs the daily clean-up when no cron has run', async () => {
+  const env = makeEnv({ seed: true });
+  const store = new Store(env.DB);
+  await store.run("UPDATE jobs SET expires_at = '2020-01-01T00:00:00.000Z' WHERE id = 2");
+  const c = await signInAs(env, 'admin');
+  await c.get('/admin');
+  assert.equal((await store.getJob(2)).status, 'expired');
+  assert.ok(await store.getSetting('last_daily_run', null));
+});

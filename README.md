@@ -2,7 +2,7 @@
 
 A calm, Jeddah-only job board. Every job shows the salary, the district and who can apply (Saudi nationals, expats, or both). Jobs expire after 30 days, and the team reviews every job before it goes live. English is the default; visitors can switch to Arabic on any page, and the site remembers it.
 
-It runs on Cloudflare's free plan: one Worker for the pages and the admin, a D1 database, an R2 bucket for CVs, and two daily cron runs.
+It runs on Cloudflare's free plan: one Worker for the pages and the admin, a D1 database, an R2 bucket for CVs, and one daily cron run.
 
 ## What's in it
 
@@ -102,6 +102,7 @@ The site runs as a Cloudflare Worker with static assets. In the dashboard this l
 
 ## Things to know
 
+- **Cron triggers.** A free Cloudflare account allows 5 cron triggers across all its Workers. Dawam uses one. If the deploy says the account has reached that limit, delete the `[triggers]` lines in `wrangler.toml`: the admin dashboard then runs the expiry and clean-up itself whenever it hasn't run for 12 hours, and "Check the watch list now" on the Companies page reads the companies. Expired jobs never show on the public site either way.
 - **Free plan limits.** Workers Free gives each request about 10 ms of CPU and 100,000 requests a day. That's why Bulk add reads 25 posts per batch and offers "Read the next batch". Sign-in hashing is set to fit too. If the team does a lot of bulk work, Workers Paid ($5 a month) removes the squeeze; then set `BULK_LIMIT` to 300.
 - **Where data is stored.** Cloudflare may keep D1 and R2 data outside Saudi Arabia. The plan flags this for your lawyer under the personal data law (PDPL), together with the privacy page wording, the "who can apply" labels and the gig rules.
 - **The AI reader** sends the post's text (with phone numbers and emails removed) or the flyer photo to Anthropic. The team still checks every field before publishing.
