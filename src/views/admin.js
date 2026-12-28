@@ -381,7 +381,7 @@ export function editorPage({ user, job, companies, flags, duplicates, events, no
           <label class="check"><input type="checkbox" name="allow_housing" value="1"${checked('allow_housing')}><span>Housing allowance</span></label>
           <label class="check"><input type="checkbox" name="allow_transport" value="1"${checked('allow_transport')}><span>Transport allowance</span></label>
           <label class="check"><input type="checkbox" name="allow_food" value="1"${checked('allow_food')}><span>Food allowance</span></label>
-          <label class="check"><input type="checkbox" name="salary_hidden" value="1"${checked('salary_hidden')} data-pv="salary_hidden"><span>Salary not shared (company-site and affiliate jobs only)</span></label>
+          <label class="check"><input type="checkbox" name="salary_hidden" value="1"${checked('salary_hidden')} data-pv="salary_hidden"><span>Salary not stated</span></label>
         </div>
         <div class="two">
           <label class="field"><span>Hours</span><input name="hours_en" value="${v('hours_en')}" placeholder="Sun–Thu, 8 am to 5 pm"></label>

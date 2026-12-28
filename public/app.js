@@ -26,7 +26,7 @@
       var min = Number(val('salary_min')) || 0;
       var max = Number(val('salary_max')) || 0;
       var salary;
-      if (val('salary_hidden') || (!min && !max)) salary = '<div class="card-salary hidden-salary">Salary not shared by the company</div>';
+      if (val('salary_hidden') || (!min && !max)) salary = '';
       else {
         var amount = min && max && min !== max ? fmt(min) + '–' + fmt(max) : fmt(min || max);
         salary = '<div class="card-salary">SAR ' + amount + ' ' + esc(labels.period[val('pay_period')] || 'a month') + '</div>';

@@ -297,8 +297,7 @@ async function postJobSubmit(c) {
   req('details', 'Please describe the job.', 'يرجى وصف الوظيفة.');
   req('contact', 'Please add a way to reach you.', 'يرجى إضافة طريقة للتواصل معك.');
   if (!BY_ID.district[fields.district]) errors.district = L('Please choose the district.', 'يرجى اختيار الحي.');
-  if (!BY_ID.eligibility[fields.eligibility]) errors.eligibility = L('Please choose who can apply.', 'يرجى اختيار من يحق له التقديم.');
-  if (!/^\d{3,6}$/.test(String(fields.salary_min || ''))) errors.salary = L('Please add the monthly salary in riyals.', 'يرجى إضافة الراتب الشهري بالريال.');
+  if (fields.salary_min && !/^\d{3,6}$/.test(String(fields.salary_min))) errors.salary = L('Please write the monthly salary in riyals, like 5000.', 'يرجى كتابة الراتب الشهري بالريال، مثل 5000.');
   if (!(await verifyTurnstile(c, fields['cf-turnstile-response']))) errors._ = L('Please complete the check and try again.', 'يرجى إكمال التحقق والمحاولة مرة أخرى.');
   if (Object.keys(errors).length) return page(pub.postJobPage({ ...base(c), values: fields, errors, turnstileKey: c.env.TURNSTILE_SITE_KEY }), { status: 400 });
 
@@ -315,7 +314,7 @@ async function postJobSubmit(c) {
     category: read.category || 'other',
     job_type: read.job_type || 'full_time',
     district: fields.district,
-    eligibility: fields.eligibility,
+    eligibility: BY_ID.eligibility[fields.eligibility] ? fields.eligibility : null,
     salary_min: Number(fields.salary_min) || null,
     salary_max: Number(fields.salary_max) || null,
     pay_period: 'month',

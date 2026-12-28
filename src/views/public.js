@@ -4,7 +4,7 @@
 import { html, raw } from '../http.js';
 import { BY_ID, CATEGORIES, DISTRICTS, ELIGIBILITY, EXPERIENCE, HOME_CHIPS, JOB_TYPES, label } from '../taxonomy.js';
 import {
-  L, allowanceText, companyName, daysAgo, districtName, icon, jobCard, listIn, options, salaryText, sourceBadge, title
+  L, allowanceText, companyName, daysAgo, districtName, hasSalary, icon, jobCard, listIn, options, salaryText, sourceBadge, title
 } from './ui.js';
 
 const SITE = 'Dawam';
@@ -18,7 +18,7 @@ export function layout({ lang = 'en', title: pageTitle, description, body, path 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${pageTitle ? `${pageTitle} · ${SITE}` : `${SITE}: ${L(lang, 'Jeddah jobs, made clear', 'وظائف جدة بوضوح')}`}</title>
-<meta name="description" content="${description || L(lang, 'Jobs in Jeddah with the salary, the district and who can apply on every listing.', 'وظائف في جدة مع الراتب والحي ومن يحق له التقديم في كل إعلان.')}">
+<meta name="description" content="${description || L(lang, 'Jobs across Jeddah, checked by our team and never older than 30 days.', 'وظائف في أنحاء جدة، يراجعها فريقنا ولا يزيد عمرها عن 30 يوماً.')}">
 ${noindex ? raw('<meta name="robots" content="noindex">') : ''}
 ${canonical ? html`<link rel="canonical" href="${canonical}">` : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -46,7 +46,7 @@ ${preview ? html`<div class="preview-bar">${L(lang, 'Preview with made-up jobs. 
   <div class="wrap foot-grid">
     <div>
       <a class="brand brand-foot" href="/">${logo()}<span class="brand-name">${L(lang, 'Dawam', 'دوام')}</span></a>
-      <p>${L(lang, 'Jeddah jobs with the salary, the district and who can apply, checked by our team before they go live.', 'وظائف جدة مع الراتب والحي ومن يحق له التقديم، يراجعها فريقنا قبل نشرها.')}</p>
+      <p>${L(lang, 'Jeddah jobs, checked by our team before they go live and taken down after 30 days.', 'وظائف جدة، يراجعها فريقنا قبل نشرها وتُحذف بعد 30 يوماً.')}</p>
     </div>
     <div>
       <h2>${L(lang, 'Job seekers', 'الباحثون عن عمل')}</h2>
@@ -94,7 +94,7 @@ export function homePage({ lang, jobs, total, preview, now }) {
   <div class="wrap hero-inner">
     <p class="kicker"><span class="kicker-dot"></span>${L(lang, `${total} live jobs in Jeddah`, `${total} وظيفة متاحة في جدة`)}</p>
     <h1>${L(lang, 'Jeddah jobs, made clear', 'وظائف جدة، بكل وضوح')}</h1>
-    <p class="lede">${L(lang, 'Every job shows the salary, the district and who can apply. Nothing stays up longer than 30 days.', 'كل وظيفة تعرض الراتب والحي ومن يحق له التقديم، ولا يبقى أي إعلان أكثر من 30 يوماً.')}</p>
+    <p class="lede">${L(lang, 'Jobs across Jeddah, checked by our team and never older than 30 days.', 'وظائف في أنحاء جدة، يراجعها فريقنا ولا يزيد عمرها عن 30 يوماً.')}</p>
     ${searchForm(lang)}
     <div class="chips" aria-label="${L(lang, 'Popular categories', 'تصنيفات شائعة')}">
       ${chips.map((c) => html`<a class="chip" href="/jobs?category=${c.id}">${lang === 'ar' ? c.ar : c.en}</a>`)}
@@ -120,15 +120,15 @@ export function homePage({ lang, jobs, total, preview, now }) {
   <div class="wrap">
     <div class="section-head center">
       <h2>${L(lang, 'What you can count on', 'ما يمكنك الاعتماد عليه')}</h2>
-      <p>${L(lang, 'Three promises on every job, so you can decide in a minute.', 'ثلاثة وعود في كل وظيفة، لتقرر خلال دقيقة.')}</p>
+      <p>${L(lang, 'Three things you can count on with every job.', 'ثلاثة أمور يمكنك الاعتماد عليها في كل وظيفة.')}</p>
     </div>
     <div class="promises">
-      <div class="promise">${icon.coin}<h3>${L(lang, 'Salary on every job', 'الراتب في كل وظيفة')}</h3>
-        <p>${L(lang, 'A monthly range in riyals, with housing, transport and food allowances marked.', 'نطاق شهري بالريال، مع توضيح بدلات السكن والمواصلات والطعام.')}</p></div>
-      <div class="promise">${icon.people}<h3>${L(lang, 'Who can apply, up front', 'من يحق له التقديم، من البداية')}</h3>
-        <p>${L(lang, 'Saudi nationals only, open to all, or iqama transfer OK, shown on the card.', 'للسعوديين فقط، أو للجميع، أو للمقيمين مع نقل الكفالة، ظاهر على البطاقة.')}</p></div>
-      <div class="promise">${icon.calendar}<h3>${L(lang, 'Fresh and checked', 'حديثة ومراجعة')}</h3>
-        <p>${L(lang, 'Our team checks every job before it goes live, and it comes down after 30 days.', 'يراجع فريقنا كل وظيفة قبل نشرها، وتُحذف بعد 30 يوماً.')}</p></div>
+      <div class="promise">${icon.pin}<h3>${L(lang, 'Jeddah only, by district', 'جدة فقط، حسب الحي')}</h3>
+        <p>${L(lang, 'Every job is in Jeddah, so you can search close to home.', 'كل الوظائف في جدة، لتبحث بالقرب من بيتك.')}</p></div>
+      <div class="promise">${icon.calendar}<h3>${L(lang, 'Nothing older than 30 days', 'لا شيء أقدم من 30 يوماً')}</h3>
+        <p>${L(lang, 'Jobs come down after 30 days, and each one shows when it was posted.', 'تُحذف الوظائف بعد 30 يوماً، وتظهر مدة نشر كل وظيفة.')}</p></div>
+      <div class="promise">${icon.shield}<h3>${L(lang, 'Checked before it goes live', 'مراجعة قبل النشر')}</h3>
+        <p>${L(lang, 'Our team reads every job first and leaves out any that ask you to pay.', 'يقرأ فريقنا كل وظيفة أولاً ويستبعد أي إعلان يطلب منك الدفع.')}</p></div>
     </div>
   </div>
 </section>
@@ -193,7 +193,6 @@ export function jobsPage({ lang, result, filters, preview, now, path }) {
 }
 
 export function jobJsonLd(job, origin) {
-  if (job.salary_hidden && job.source !== 'company_site') return null;
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
@@ -246,13 +245,14 @@ export function jobPage({ lang, job, similar, preview, now, origin, path, notice
     <article class="job-main">
       <div class="salary-box">
         <span class="label">${L(lang, 'Salary', 'الراتب')}</span>
-        <strong class="${Number(job.salary_hidden) ? 'hidden-salary' : ''}">${salaryText(job, lang)}</strong>
+        <strong class="${hasSalary(job) ? '' : 'hidden-salary'}">${salaryText(job, lang)}</strong>
+        ${hasSalary(job) ? '' : html`<span class="sub">${L(lang, 'You can ask the employer about pay when they contact you.', 'يمكنك السؤال عن الراتب عندما يتواصل معك صاحب العمل.')}</span>`}
         ${allowanceText(job, lang) ? html`<span class="sub">${allowanceText(job, lang)}</span>` : ''}
         ${job.eligibility === 'saudi_only' && job.pay_period === 'month' && Number(job.salary_min) >= 4000
           ? html`<span class="sub">${L(lang, 'Counts fully toward Nitaqat at SAR 4,000 or more.', 'يُحتسب كاملاً في نطاقات عند 4,000 ريال أو أكثر.')}</span>` : ''}
       </div>
       <dl class="facts">
-        <div><dt>${L(lang, 'Who can apply', 'من يحق له التقديم')}</dt><dd>${elig ? (lang === 'ar' ? elig.ar : elig.en) : '—'}</dd></div>
+        <div><dt>${L(lang, 'Who can apply', 'من يحق له التقديم')}</dt><dd>${elig ? (lang === 'ar' ? elig.ar : elig.en) : L(lang, 'Not stated: check the details below', 'غير مذكور: راجع التفاصيل أدناه')}</dd></div>
         <div><dt>${L(lang, 'Job type', 'نوع الوظيفة')}</dt><dd>${label('jobType', job.job_type, lang)}</dd></div>
         <div><dt>${L(lang, 'Hours', 'ساعات العمل')}</dt><dd>${hours || L(lang, 'Ask the employer', 'اسأل صاحب العمل')}</dd></div>
         <div><dt>${L(lang, 'Experience', 'الخبرة')}</dt><dd>${label('experience', job.experience, lang) || L(lang, 'Not stated', 'غير محددة')}</dd></div>
@@ -283,7 +283,7 @@ ${live && job.apply_method !== 'url' ? html`<div class="sticky-apply"><a class="
   return layout({
     lang, body, path, preview,
     title: `${title(job, lang)}, ${companyName(job, lang)}`,
-    description: `${salaryText(job, lang)} · ${districtName(job.district, lang)} · ${elig ? (lang === 'ar' ? elig.ar : elig.en) : ''}`,
+    description: [hasSalary(job) ? salaryText(job, lang) : '', districtName(job.district, lang), elig ? (lang === 'ar' ? elig.ar : elig.en) : ''].filter(Boolean).join(' · '),
     canonical: origin ? `${origin}/jobs/${job.slug}` : null,
     jsonLd: live && origin ? jobJsonLd(job, origin) : null,
     noindex: !live
@@ -297,7 +297,7 @@ export function applyPage({ lang, job, values = {}, errors = {}, preview, turnst
   <div class="wrap wrap-narrow">
     <a class="back" href="/jobs/${job.slug}">${icon.back}${title(job, lang)}</a>
     <h1>${L(lang, 'Apply for this job', 'قدّم على هذه الوظيفة')}</h1>
-    <p class="muted">${title(job, lang)} · ${companyName(job, lang)} · ${salaryText(job, lang)}</p>
+    <p class="muted">${[title(job, lang), companyName(job, lang), hasSalary(job) ? salaryText(job, lang) : ''].filter(Boolean).join(' · ')}</p>
     ${errors._ ? html`<p class="banner banner-warn">${errors._}</p>` : ''}
     <form class="card form" method="post" action="/jobs/${job.slug}/apply" enctype="multipart/form-data">
       <label class="field"><span>${L(lang, 'Full name', 'الاسم الكامل')}</span>
@@ -413,11 +413,11 @@ export function postJobPage({ lang, values = {}, errors = {}, done, preview, tur
     <label class="field"><span>${L(lang, 'Job title', 'المسمى الوظيفي')}</span><input name="title" required maxlength="100" value="${values.title || ''}">${err('title')}</label>
     <div class="two">
       <label class="field"><span>${L(lang, 'District', 'الحي')}</span><select name="district" required>${options(DISTRICTS, values.district, lang, { blank: L(lang, 'Choose', 'اختر') })}</select>${err('district')}</label>
-      <label class="field"><span>${L(lang, 'Who can apply', 'من يحق له التقديم')}</span><select name="eligibility" required>${options(ELIGIBILITY, values.eligibility, lang, { blank: L(lang, 'Choose', 'اختر') })}</select>${err('eligibility')}</label>
+      <label class="field"><span>${L(lang, 'Who can apply', 'من يحق له التقديم')}</span><select name="eligibility">${options(ELIGIBILITY, values.eligibility, lang, { blank: L(lang, 'Not sure yet', 'غير محدد بعد') })}</select>${err('eligibility')}</label>
     </div>
     <div class="two">
-      <label class="field"><span>${L(lang, 'Salary from (SAR a month)', 'الراتب من (ريال شهرياً)')}</span><input name="salary_min" type="number" min="0" inputmode="numeric" required value="${values.salary_min || ''}">${err('salary')}</label>
-      <label class="field"><span>${L(lang, 'Salary to (SAR a month)', 'الراتب إلى (ريال شهرياً)')}</span><input name="salary_max" type="number" min="0" inputmode="numeric" value="${values.salary_max || ''}"></label>
+      <label class="field"><span>${L(lang, 'Salary from (SAR a month, optional)', 'الراتب من (ريال شهرياً، اختياري)')}</span><input name="salary_min" type="number" min="0" inputmode="numeric" value="${values.salary_min || ''}">${err('salary')}</label>
+      <label class="field"><span>${L(lang, 'Salary to (SAR a month, optional)', 'الراتب إلى (ريال شهرياً، اختياري)')}</span><input name="salary_max" type="number" min="0" inputmode="numeric" value="${values.salary_max || ''}"></label>
     </div>
     <label class="field"><span>${L(lang, 'The job in a few lines: duties, requirements, hours', 'الوظيفة في أسطر: المهام والمتطلبات وساعات العمل')}</span>
       <textarea name="details" rows="6" required maxlength="3000">${values.details || ''}</textarea>${err('details')}</label>

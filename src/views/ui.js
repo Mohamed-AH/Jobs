@@ -8,9 +8,13 @@ export const L = (lang, en, ar) => (lang === 'ar' ? ar : en);
 
 export const fmt = (n) => Number(n).toLocaleString('en-US');
 
+export const hasSalary = (job) => !Number(job.salary_hidden) && !!(job.salary_min || job.salary_max);
+
 export function salaryText(job, lang = 'en') {
-  if (Number(job.salary_hidden) || (!job.salary_min && !job.salary_max)) {
-    return L(lang, 'Salary not shared by the company', 'الراتب غير معلن من الشركة');
+  if (!hasSalary(job)) {
+    return job.source === 'company_site'
+      ? L(lang, 'Salary not shared by the company', 'الراتب غير معلن من الشركة')
+      : L(lang, 'Salary not stated', 'الراتب غير مذكور');
   }
   const min = job.salary_min ? fmt(job.salary_min) : null;
   const max = job.salary_max ? fmt(job.salary_max) : null;
@@ -101,7 +105,6 @@ export function jobCard(job, lang = 'en', { href, now = Date.now() } = {}) {
   const elig = BY_ID.eligibility[job.eligibility];
   const type = label('jobType', job.job_type, lang);
   const district = districtName(job.district, lang);
-  const hidden = Number(job.salary_hidden) || (!job.salary_min && !job.salary_max);
   const inner = html`
     <div class="card-top">
       <h3 class="card-title">${title(job, lang) || L(lang, 'Job title', 'المسمى الوظيفي')}</h3>
@@ -111,7 +114,7 @@ export function jobCard(job, lang = 'en', { href, now = Date.now() } = {}) {
       ${companyName(job, lang)}${Number(job.c_verified) ? html` <span class="verified" title="${L(lang, 'Verified employer', 'صاحب عمل موثّق')}">${icon.verified}<span class="sr">${L(lang, 'Verified', 'موثّق')}</span></span>` : ''}
       ${district ? html`<span class="dot">·</span><span class="card-place">${icon.pin}${district}</span>` : ''}
     </div>
-    <div class="card-salary${hidden ? ' hidden-salary' : ''}">${salaryText(job, lang)}</div>
+    ${hasSalary(job) ? html`<div class="card-salary">${salaryText(job, lang)}</div>` : ''}
     <div class="tags">
       ${type ? html`<span class="tag">${type}</span>` : ''}
       ${elig ? html`<span class="tag tag-elig tag-${job.eligibility}">${lang === 'ar' ? elig.short_ar : elig.short_en}</span>` : ''}

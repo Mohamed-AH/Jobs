@@ -118,12 +118,11 @@ export function checkJob(job, ctx = {}) {
   if (!job.title_en) add('warn', 'no_title_en', 'Add an English title: English is the default language.');
   if (!job.company_id && !job.company_name) add('stop', 'no_company', 'Add the employer, or "Private employer".');
   if (!job.district) add('stop', 'no_district', 'Add the district.');
-  if (!job.eligibility) add('stop', 'no_eligibility', 'Choose who can apply.');
+  // Most posts give neither the salary nor who can apply, so these are
+  // reminders, not blockers.
+  if (!job.eligibility) add('warn', 'no_eligibility', 'Who can apply is not stated. Add it if the post or the poster says.');
   const noSalary = !job.salary_min && !job.salary_max;
-  if (noSalary && !Number(job.salary_hidden)) add('stop', 'no_salary', 'Add the salary, or tick "Salary not shared" for company-site jobs.');
-  if (Number(job.salary_hidden) && !['company_site', 'affiliate'].includes(job.source)) {
-    add('stop', 'salary_hidden_source', 'Only jobs from company websites or affiliates can hide the salary.');
-  }
+  if (noSalary && !Number(job.salary_hidden)) add('warn', 'no_salary', 'No salary given. Add it if the poster can share it.');
   if (job.salary_min && job.salary_max && Number(job.salary_min) > Number(job.salary_max)) {
     add('stop', 'salary_order', 'The lowest salary is higher than the highest.');
   }
