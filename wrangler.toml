@@ -1,6 +1,7 @@
 # Dawam on Cloudflare's free plan: one Worker serves the pages and the admin,
 # D1 holds the data, R2 holds CVs, and a cron trigger runs the daily jobs.
-name = "dawam"
+# Must match the Worker's name in the Cloudflare dashboard.
+name = "jobs"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
@@ -16,19 +17,18 @@ database_name = "dawam"
 database_id = "ddd05db9-8f03-4d05-a6cf-a85de365a71c"
 migrations_dir = "migrations"
 
-# CV uploads. Remove this block if you don't want CV uploads yet;
-# the apply form then works without the CV field.
-[[r2_buckets]]
-binding = "CVS"
-bucket_name = "dawam-cvs"
+# CV uploads are off for now (R2 not set up). To turn them on, create an R2
+# bucket called dawam-cvs and add these lines back:
+# [[r2_buckets]]
+# binding = "CVS"
+# bucket_name = "dawam-cvs"
 
-# Expire jobs after 30 days, clean up old applications and read the company
-# watch list, once a day at 03:00 UTC (6 am in Jeddah). A free Cloudflare
-# account allows 5 cron triggers in all. If yours has none left, delete these
-# two lines: the admin dashboard then runs the expiry and clean-up itself, and
+# No cron trigger for now: this Cloudflare account has used its 5 free ones.
+# The admin dashboard runs the expiry and clean-up itself every 12 hours, and
 # "Check the watch list now" on the Companies page reads the companies.
-[triggers]
-crons = ["0 3 * * *"]
+# When a trigger is free, add these lines back for a daily run at 6 am Jeddah:
+# [triggers]
+# crons = ["0 3 * * *"]
 
 [vars]
 # Optional: change the AI model the reader uses (needs ANTHROPIC_API_KEY).
